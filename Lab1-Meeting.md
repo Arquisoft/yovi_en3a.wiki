@@ -14,7 +14,8 @@
 * Review the existing game Y module and the connections with other modules.
 * Understand the different languages use in the given proyect.
 
-# Review: (first week, no past meetings)
+# Review: 
+(first week, no past meetings)
 
 # Description:
 We agree that each member of the team will gain a general knowledge of the proyect in its current state including the languages used, its architechture and how the game works. Investigate the database and the branching system we could use so in next week's meeting we can agree on both.
