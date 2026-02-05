@@ -10,11 +10,11 @@
 
 # Agreements
 ## Arc42 sections distribution
-* Daniel Onís Fabián --> [Section1] (https://github.com/Arquisoft/yovi_en3a/issues/1)
-* Sergio Seijo Martínez --> [Section2] (https://github.com/Arquisoft/yovi_en3a/issues/2)
-* Daniel Álvarez Menéndez --> [Section3] (https://github.com/Arquisoft/yovi_en3a/issues/3)
-* Gonzalo García Castro --> [Section4] (https://github.com/Arquisoft/yovi_en3a/issues/4)
-* Martín Almoina Iglesias --> [Section5] (https://github.com/Arquisoft/yovi_en3a/issues/5)
+* Daniel Onís Fabián --> [Section1](https://github.com/Arquisoft/yovi_en3a/issues/1)
+* Sergio Seijo Martínez --> [Section2](https://github.com/Arquisoft/yovi_en3a/issues/2)
+* Daniel Álvarez Menéndez --> [Section3](https://github.com/Arquisoft/yovi_en3a/issues/3)
+* Gonzalo García Castro --> [Section4](https://github.com/Arquisoft/yovi_en3a/issues/4)
+* Martín Almoina Iglesias --> [Section5](https://github.com/Arquisoft/yovi_en3a/issues/5)
 
 # Reviews
 * Database selection: **MongoDB**
