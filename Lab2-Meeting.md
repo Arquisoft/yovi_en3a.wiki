@@ -10,7 +10,7 @@
 
 # Agreements
 ## Arc42 sections distribution
-* Daniel Onís Fabián --> 
+* Daniel Onís Fabián --> https://github.com/Arquisoft/yovi_en3a/issues/1
 * Sergio Seijo Martínez --> 
 * Martín Almoina Iglesias -->
 * Gonzalo García Castro -->
