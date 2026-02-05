@@ -1,1 +1,9 @@
 Welcome to the yovi_en3a wiki!
+
+| Contributor               | Git Account        | Contact Email               |
+|---------------------------|--------------------|-----------------------------|
+| Daniel Onís Fabián        | [Daniel Onís]()        | UO293946@uniovi.es          |
+| Sergio Seijo Martínez     | [Sergio Seijo]()       | UO300084@uniovi.es          |
+| Martín Almoina Iglesias   | [Martín Almoina]()     | UO300717@uniovi.es          |
+| Gonzalo García Castro     | [Gonzalo García]()     | UO294665@uniovi.es          |
+| Daniel Álvarez Menéndez   | [Daniel Álvarez]()     | UO299778@uniovi.es          |
