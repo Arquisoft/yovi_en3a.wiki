@@ -11,8 +11,7 @@
 * Sergio Seijo Martínez --> [Section 07: Deployment View](https://github.com/Arquisoft/yovi_en3a/issues/8)
 * Daniel Álvarez Menéndez --> [Section 06: Runtime View](https://github.com/Arquisoft/yovi_en3a/issues/7)
 * Gonzalo García Castro --> [Deployment](https://github.com/Arquisoft/yovi_en3a/issues/9)
-* Martín Almoina Iglesias --> [Section 06: Runtime View](https://github.com/Arquisoft/yovi_en3a/issues/7)
-
+* Martín Almoina Iglesias --> [Deployment](https://github.com/Arquisoft/yovi_en3a/issues/9)
 # ⚖️ Review: 
 * Correct errors in documentation
 # 📖 Description:
