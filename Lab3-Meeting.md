@@ -23,5 +23,5 @@ We agree the part that each team of the group is going to develop. Also the job 
 | Daniel Onís Fabián        | Backend - Database Configuration|
 | Daniel Álvarez Menéndez   | Backend - Users Configuration     |
 | Gonzalo García Castro     | Backend - Game bot implementation     |
-| Sergio Seijo Martínez     | Frontend    |
-| Martín Almoina Iglesias   | Frontend    |
+| Sergio Seijo Martínez     | Frontend - Users and main page visualization    |
+| Martín Almoina Iglesias   | Frontend - Game visualization    |
