@@ -16,7 +16,7 @@
 
 * Daniel Onís Fabián --> [Fix documentation](https://github.com/Arquisoft/yovi_en3a/issues/27), [Implement gateway service](https://github.com/Arquisoft/yovi_en3a/issues/31)
 * Sergio Seijo Martínez --> [Fix documentation](https://github.com/Arquisoft/yovi_en3a/issues/27), [Mockups of the webpage](https://github.com/Arquisoft/yovi_en3a/issues/26), [Modificar readme](https://github.com/Arquisoft/yovi_en3a/issues/32)
-* Daniel Álvarez Menéndez --> [Fix documentation](https://github.com/Arquisoft/yovi_en3a/issues/27), [Implement game controller service](https://github.com/Arquisoft/yovi_en3a/issues/32), [Develop v0 of user's login and registration (backend)](https://github.com/Arquisoft/yovi_en3a/issues/30)
+* Daniel Álvarez Menéndez --> [Fix documentation](https://github.com/Arquisoft/yovi_en3a/issues/27), [Implement game controller service](https://github.com/Arquisoft/yovi_en3a/issues/32), [Develop v0 of user's login and registration (backend)]https://github.com/Arquisoft/yovi_en3a/issues/40
 * Gonzalo García Castro --> [Fix documentation](https://github.com/Arquisoft/yovi_en3a/issues/27), [Development of bots gamey](https://github.com/Arquisoft/yovi_en3a/issues/25)
 * Martín Almoina Iglesias --> [Fix documentation](https://github.com/Arquisoft/yovi_en3a/issues/27), [Mockups of the webpage](https://github.com/Arquisoft/yovi_en3a/issues/26), [Develop v0 of user's login and registration (front end)](https://github.com/Arquisoft/yovi_en3a/issues/30)
 
