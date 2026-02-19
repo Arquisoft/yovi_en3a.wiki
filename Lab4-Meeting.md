@@ -12,7 +12,7 @@
 * Fix the deriverables from the previews week.
 
 # 🎯Agreements:
-* We have to edit the read me, modify all the decumentation mentioned in the review, change the labels of the self reports, in the wiki record all the architectural decisions. From now on the issues will have linked the pull requests blonging to them. All the mockups for the fornt end will be done. Finishing the v0 of the gamey bot and start with the v1. Start registering the users log in in the database. 
+* We have to edit the read me, modify all the decumentation mentioned in the review, change the labels of the self reports in the wiki record all the architectural decisions. From now on the issues will have linked the pull requests blonging to them. All the mockups for the fornt end will be done. Finishing the v0 of the gamey bot and start with the v1. Start registering the users log in in the database. 
 
 * Daniel Onís Fabián --> [Fix documentation](https://github.com/Arquisoft/yovi_en3a/issues/27), [Implement gateway service](https://github.com/Arquisoft/yovi_en3a/issues/31)
 * Sergio Seijo Martínez --> [Fix documentation](https://github.com/Arquisoft/yovi_en3a/issues/27), [Mockups of the webpage](https://github.com/Arquisoft/yovi_en3a/issues/26), [Modificar readme](https://github.com/Arquisoft/yovi_en3a/issues/32)
