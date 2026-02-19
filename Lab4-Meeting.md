@@ -7,7 +7,7 @@
 * Daniel Álvarez Menéndez
 
 # ⚖️ Review: 
-* For the documentation we implemnted previus week there were some problems to be solved: In section 7.2.1 the graph should be modified, section 6 needs also to be redone. Sections 3.2, 4, 1.2, 1.3 and 5.2.1 need improvements
+* For the documentation we implemnted previus week there were some problems to be solved: In section 7.2.1 the graph should be modified, section 6 needs also to be redone. Sections 3.2, 4, 1.2, 1.3 and 5.2.1 need improvements.
 * The change in the app requiered was done but the management of enviroment variables was not correctly implemnted.
 * Fix the deriverables from the previews week.
 
