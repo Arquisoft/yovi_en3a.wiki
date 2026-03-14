@@ -166,6 +166,7 @@ Use `bcrypt` to hash all user passwords before storing them in MongoDB.
 
 ### 5.3) Move JWT Secret to Environment Variables
 **Status:** Pending ⏳
+**Status:** Accepted ✅ 12/03/2026
 
 #### Context
 The JWT secret was initially hardcoded, posing a security risk.
@@ -174,7 +175,7 @@ The JWT secret was initially hardcoded, posing a security risk.
 * Move the JWT secret to `.env`
 * Inject it via `docker-compose.yml`
 
-#### Expected Consequences
+#### Consequences
 * Improved credential security
 * Requires secure management of the .env file
 
