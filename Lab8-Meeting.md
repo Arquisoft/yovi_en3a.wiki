@@ -10,7 +10,7 @@
 - All the requirements for this session where fullfilled, except the new bots as we are focusing in creating the mandatory requirements.
 
 # 🎯Agreements:
-* Daniel Onís Fabián --> []()
+* Daniel Onís Fabián --> #136 
 * Sergio Seijo Martínez --> []()
                         / []()
 * Daniel Álvarez Menéndez --> []()
