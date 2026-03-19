@@ -17,6 +17,7 @@
 * Daniel Álvarez Menéndez --> [Rust section in the gateway OpenAPI file](https://github.com/Arquisoft/yovi_en3a/issues/134)
 /[Create a mongo model History and implemented it in the backend](https://github.com/Arquisoft/yovi_en3a/issues/130)
 * Gonzalo García Castro --> [Add tests for medium bot](https://github.com/Arquisoft/yovi_en3a/issues/115)
+/ [Make the login and register view have the same background](https://github.com/Arquisoft/yovi_en3a/issues/137)
 * Martín Almoina Iglesias --> [Fix board](https://github.com/Arquisoft/yovi_en3a/issues/111)
 / [Make the login and register view have the same background](https://github.com/Arquisoft/yovi_en3a/issues/137)
 
