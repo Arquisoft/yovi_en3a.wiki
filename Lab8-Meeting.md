@@ -11,7 +11,7 @@
 
 # 🎯Agreements:
 * Daniel Onís Fabián --> [Personal ranking backend](https://github.com/Arquisoft/yovi_en3a/issues/136)
-                        / [Users section in the gateway OpenAPI file] (https://github.com/Arquisoft/yovi_en3a/issues/133)
+                        / [Users section in the gateway OpenAPI file](https://github.com/Arquisoft/yovi_en3a/issues/133)
 * Sergio Seijo Martínez --> [Implement Ranking FrontEnd](https://github.com/Arquisoft/yovi_en3a/issues/105)
                         / [Implement Stats FrontEnd](https://github.com/Arquisoft/yovi_en3a/issues/104)
 * Daniel Álvarez Menéndez --> [Rust section in the gateway OpenAPI file](https://github.com/Arquisoft/yovi_en3a/issues/134)
