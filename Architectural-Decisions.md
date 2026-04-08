@@ -201,7 +201,7 @@ The JavaScript stack required a modern and efficient testing framework.
 
 ### 7.1) Use DuckDNS + Certbot for HTTPS
 
-Status: Accepted ✅
+**Status:** Accepted ✅
 
 #### Context
 The application needed to be served over HTTPS for security. The Azure VM only has a public IP, with no built-in domain or certificate management.
@@ -221,7 +221,7 @@ The VITE_API_URL in the webapp build must match the DuckDNS domain
 
 ### 8.1) Use Strategy Pattern for Bot Implementation
 
-Status: Accepted ✅
+**Status:** Accepted ✅
 
 #### Context
 The game required multiple bot opponents with different difficulty levels and play styles. A flexible design was needed to add new bots without modifying existing code.
