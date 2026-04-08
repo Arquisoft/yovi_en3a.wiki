@@ -63,7 +63,7 @@ Exposing all microservice ports increases security risks and allows bypassing in
 
 #### Decision
 Only expose externally:
-* 80 → Webapp
+* 8080 → Webapp
 * 8000 → Gateway
 
 All other services communicate internally via Docker network `monitor-net`.
@@ -81,10 +81,10 @@ All other services communicate internally via Docker network `monitor-net`.
 Clients required a single entry point to access backend services.
 
 #### Decision
-Implement a **Gateway Service (port 8000)** that proxies requests to:
-* Users (3000)
-* Game Manager (5000)
-* Gamey (4000)
+Implement a Gateway Service (port 8000) that proxies requests to:
+* Users (3000) — generic proxy via /api/users
+* Game Manager (5000) — generic proxy via /api/game-manager
+* Gamey (4000) — specific endpoint only: POST /api/gamey/play
 
 #### Consequences
 * Simplified client-side communication
@@ -165,8 +165,6 @@ Use `bcrypt` to hash all user passwords before storing them in MongoDB.
 * Slight computational overhead during authentication
 
 ### 5.3) Move JWT Secret to Environment Variables
-**Status:** Pending ⏳
-
 **Status:** Accepted ✅ 12/03/2026
 
 #### Context
@@ -196,3 +194,44 @@ The JavaScript stack required a modern and efficient testing framework.
 * Increased code reliability
 * Faster debugging
 * Requires consistent testing standards across services
+
+
+
+## 7) Infrastructure & Security Decisions
+
+### 7.1) Use DuckDNS + Certbot for HTTPS
+
+Status: Accepted ✅
+
+#### Context
+The application needed to be served over HTTPS for security. The Azure VM only has a public IP, with no built-in domain or certificate management.
+
+#### Decision
+Use DuckDNS as a free dynamic DNS provider to assign a domain (yovi-en3a.duckdns.org) to the Azure VM's public IP. Use Certbot (Let's Encrypt) to issue and renew SSL certificates automatically. An Nginx instance running directly on the VM (outside Docker) handles SSL termination and reverse proxies HTTPS traffic to the Docker containers over HTTP internally.
+
+#### Consequences
+
+HTTPS enabled at no cost using Let's Encrypt certificates
+SSL termination is handled at the VM level, keeping containers simple
+Certificates auto-renew via Certbot
+The DuckDNS domain must be kept active; if it expires the application becomes unreachable
+The VITE_API_URL in the webapp build must match the DuckDNS domain
+
+## 8) Design Pattern Decisions
+
+### 8.1) Use Strategy Pattern for Bot Implementation
+
+Status: Accepted ✅
+
+#### Context
+The game required multiple bot opponents with different difficulty levels and play styles. A flexible design was needed to add new bots without modifying existing code.
+
+#### Decision
+Implement the Strategy Pattern using a YBot trait as a common interface. Each bot (random_bot, beginner_bot, medium_bot) implements this trait independently and is registered in a YBotRegistry. The bot is selected at game creation time via botId.
+
+#### Consequences
+
+New bot strategies can be added without modifying existing code (Open/Closed Principle)
+Bots are fully interchangeable at runtime
+Clear separation between game logic and bot strategy
+Each bot can be tested independently
