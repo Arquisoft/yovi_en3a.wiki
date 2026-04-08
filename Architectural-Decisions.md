@@ -207,15 +207,17 @@ The JavaScript stack required a modern and efficient testing framework.
 The application needed to be served over HTTPS for security. The Azure VM only has a public IP, with no built-in domain or certificate management.
 
 #### Decision
-Use DuckDNS as a free dynamic DNS provider to assign a domain (yovi-en3a.duckdns.org) to the Azure VM's public IP. Use Certbot (Let's Encrypt) to issue and renew SSL certificates automatically. An Nginx instance running directly on the VM (outside Docker) handles SSL termination and reverse proxies HTTPS traffic to the Docker containers over HTTP internally.
+* Use DuckDNS as a free dynamic DNS provider to assign a domain (yovi-en3a.duckdns.org) to the Azure VM's public IP. 
+* Use Certbot (Let's Encrypt) to issue and renew SSL certificates automatically. 
+* An Nginx instance running directly on the VM (outside Docker) handles SSL termination and reverse proxies HTTPS traffic to the Docker containers over HTTP internally.
 
 #### Consequences
 
-HTTPS enabled at no cost using Let's Encrypt certificates
-SSL termination is handled at the VM level, keeping containers simple
-Certificates auto-renew via Certbot
-The DuckDNS domain must be kept active; if it expires the application becomes unreachable
-The VITE_API_URL in the webapp build must match the DuckDNS domain
+* HTTPS enabled at no cost using Let's Encrypt certificates
+* SSL termination is handled at the VM level, keeping containers simple
+* Certificates auto-renew via Certbot
+* The DuckDNS domain must be kept active; if it expires the application becomes unreachable
+* The VITE_API_URL in the webapp build must match the DuckDNS domain
 
 ## 8) Design Pattern Decisions
 
@@ -231,7 +233,7 @@ Implement the Strategy Pattern using a YBot trait as a common interface. Each bo
 
 #### Consequences
 
-New bot strategies can be added without modifying existing code (Open/Closed Principle)
-Bots are fully interchangeable at runtime
-Clear separation between game logic and bot strategy
-Each bot can be tested independently
+* New bot strategies can be added without modifying existing code (Open/Closed Principle)
+* Bots are fully interchangeable at runtime
+* Clear separation between game logic and bot strategy
+* Each bot can be tested independently
