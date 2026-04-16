@@ -1,0 +1,1 @@
+Modifying the game manager so if we want the bot to move we have to call to its endpoint instead of managing it automatically.
