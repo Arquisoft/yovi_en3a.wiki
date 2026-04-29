@@ -1,72 +1,94 @@
 ## Context
 
-The webapp currently supports 7 game variants: `standard`, `master`, `fortune`, `tabu`,
-`holey`, `whynot`, and `pie`. Each variant has two moving parts:
+Originally the webapp had a single game mode implemented as `StandardBoard`, a monolithic
+component that contained both the rendering logic and the entire game flow internally.
+All turn management, move validation, cell state, and server communication lived inside
+that one component.
 
-- A **board component** that renders the grid and handles cell interaction
-- A **logic hook** that manages turn flow, move validation, and server communication
-  for that specific variant
+When new game variants needed to be introduced (`master`, `fortune`, `tabu`, `holey`,
+`whynot`, `pie`), the only path forward under that model was to duplicate the entire
+`StandardBoard` for each new variant and modify it in place. This meant:
 
-At the moment, `GameBoard` resolves which component to render via `BOARD_MAP`, a plain
-record defined in `webapp/src/game/boards/index.tsx`. Only the board component is
-registered there. The corresponding logic hook is coupled inside each board component
-individually, so adding a new variant requires touching several files: creating the board,
-creating the hook, importing both, and registering in `BOARD_MAP`. There is no single
-source of truth that ties a variant's visual and behavioural pieces together.
+- Core game logic such as turn sequencing, bot move requests, and win condition handling
+  would be copy-pasted across every variant with minor modifications.
+- The hex grid rendering would be duplicated even though the visual structure is identical
+  across all variants.
+- Any bug fix or improvement to shared behaviour would need to be applied to every copy
+  independently.
+- Adding a new variant required understanding and touching the entirety of an existing
+  board rather than only the rules specific to the new mode.
 
 ## Decision
 
-Extend `BOARD_MAP` into a **variant registry** that co-locates, for each game type, both
-the board component and its logic hook. Each entry in the registry is a self-contained
-strategy object that fully describes one variant.
+Decompose the monolithic board into three distinct layers and introduce a central variant
+registry.
 
-Adding a new game variant from this point forward requires only creating the board component
-and the logic hook, then adding a single entry to the registry. No other file needs to
-change.
+**Shared rendering layer**: extract the hex grid into a standalone `HexGrid` component
+that all variants consume. The grid itself has no knowledge of game rules.
+
+**Shared logic layer**: extract the common game flow into `useGameLogic`, a hook that
+handles turn sequencing, player and bot move requests to the backend, win condition
+polling, and game state synchronisation. Variants that need different behaviour extend
+or override this base hook rather than reimplementing it from scratch.
+
+**Variant-specific layer**: each game mode provides only what makes it unique — its own
+board component (which composes `HexGrid` and any mode-specific UI) and its own logic
+hook (which builds on `useGameLogic` and overrides only the rules that differ).
+
+**Registry**: a single `BOARD_MAP` in `webapp/src/game/boards/index.tsx` maps each game
+type string to its board component. `GameBoard` resolves the correct variant at render
+time by looking it up in this map, falling back to `standard` if the type is unknown.
+Adding a new variant requires only creating its board and hook, then adding one entry
+to the map.
 
 ## Consequences
 
 ### Positive
 
-- **Single registration point**: the full definition of a variant lives in one place.
-  No scattered imports across `GameBoard`, `GameScreen`, or other orchestrating components.
-- **Open/closed principle**: the system is open to extension without modifying existing
-  logic. Adding a new variant does not touch any existing board or hook.
-- **Discoverability**: a developer can look at the registry and immediately know every
-  supported variant and where to find its implementation.
-- **Consistent interface**: `BoardProps`, `GameBoardRef`, and `GameLogicOptions` serve as
-  the common contract that every strategy must satisfy, making correctness enforceable
-  with TypeScript.
+- **Logic reuse**: all variants share the base game flow from `useGameLogic`. A new
+  variant only implements what is genuinely different about its rules.
+- **Rendering reuse**: `HexGrid` and `HexCell` are written once and composed by every
+  board, so layout and interaction behaviour are consistent across all variants.
+- **Isolated changesets**: fixing a bug in turn sequencing fixes it for every variant at
+  once. Adding a new variant does not risk breaking existing ones.
+- **Single registration point**: the full list of supported variants is visible at a glance
+  in `BOARD_MAP`. No game-type conditionals scattered across other components.
+- **Shared type contract**: `BoardProps`, `GameBoardRef`, and `GameLogicOptions` defined
+  in `Types.ts` enforce a consistent interface that every variant must satisfy.
 
 ### Negative
 
-- **Requires interface normalisation**: logic hooks currently have slightly different
-  signatures. A migration step is needed to align them before they can all sit behind
-  the same type.
-- **Slightly more indirection**: instead of importing a board directly, consumers go
-  through the registry. Minor readability cost that the registry's discoverability more
-  than offsets.
+- **Abstraction overhead**: contributors adding a new variant must understand the
+  three-layer structure before writing any code, whereas the old model was self-contained
+  even if repetitive.
+- **Hook composition constraints**: variants that deviate significantly from the standard
+  flow may find `useGameLogic` difficult to extend cleanly without introducing conditional
+  logic into the shared hook.
 
 ## Alternatives Considered
 
-### Keep `BOARD_MAP` as-is and let each board import its own hook internally
+### One self-contained component per variant (original approach)
 
-This is the current approach. It works but leaks variant-selection logic into the board
-components themselves and makes the relationship between a board and its hook implicit.
-Rejected because it does not scale cleanly as more variants are added.
+No shared infrastructure needed. Each variant is fully independent. Rejected because
+it makes every new variant a full duplication of all existing game logic, making the
+codebase grow proportionally with the number of modes and making cross-variant bug fixes
+impractical.
 
-### Dynamic imports per variant
+### Single parametric board with conditional logic
 
-The registry could lazy-load each variant to reduce the initial bundle size. Viable future
-enhancement, but orthogonal to the strategy pattern itself and can be layered on top
-without changing the interface.
+One board component and one hook, with branching inside them based on the game type.
+Avoids code duplication but concentrates all variant logic in one place, making the
+component increasingly difficult to reason about and test as variants accumulate.
+Rejected in favour of the registry approach which keeps each variant's specifics isolated.
 
 ## Related Files
 
 | File | Role |
 |---|---|
-| [webapp/src/game/boards/index.tsx](webapp/src/game/boards/index.tsx) | Current `BOARD_MAP` → becomes the variant registry |
-| [webapp/src/game/GameBoard.tsx](webapp/src/game/GameBoard.tsx) | Consumes the registry to resolve board component and logic hook |
-| [webapp/src/game/boards/Types.ts](webapp/src/game/boards/Types.ts) | Shared contracts: `BoardProps`, `GameBoardRef`, `GameLogicOptions` |
-| `webapp/src/game/hooks/use*Logic.ts` | One logic hook per variant; need a normalised return type |
-| `webapp/src/game/boards/*Board.tsx` | One board component per variant |
+| [webapp/src/game/boards/index.tsx](webapp/src/game/boards/index.tsx) | `BOARD_MAP` registry — single source of truth for supported variants |
+| [webapp/src/game/GameBoard.tsx](webapp/src/game/GameBoard.tsx) | Resolves the correct board component from the registry at render time |
+| [webapp/src/game/boards/Types.ts](webapp/src/game/boards/Types.ts) | Shared contracts for all board components and logic hooks |
+| [webapp/src/game/hooks/useGameLogic.ts](webapp/src/game/hooks/useGameLogic.ts) | Base logic hook providing shared game flow for all variants |
+| `webapp/src/game/hooks/use*Logic.ts` | Per-variant logic hooks extending the base |
+| `webapp/src/game/boards/*Board.tsx` | Per-variant board components composing `HexGrid` |
+| [webapp/src/game/HexGrid.tsx](webapp/src/game/HexGrid.tsx) | Shared hex grid renderer, rule-agnostic |
