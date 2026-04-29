@@ -1,11 +1,10 @@
-# ADR-03: Optimistic UI with flushSync for Game Board Rendering
----
+
 
 ## Context
 
 During a game, the player clicks a cell on the board. The frontend needs to send the move to the backend (game-manager), wait for the bot response, and update the board. Without any optimization, the cell would only be painted after the full round-trip to the server, making the game feel slow and unresponsive.
 
----
+--
 
 ## Decision
 
