@@ -41,10 +41,6 @@ The client is now responsible for triggering bot moves. The flow becomes:
 
 Simple for the client but tightly couples two responsibilities in one request. The response latency increases because it includes two Gamey round-trips, and the frontend has no opportunity to animate or display intermediate state between turns.
 
-### Use WebSockets or Server-Sent Events
-
-Would allow the server to push the bot move to the client asynchronously after the player move is processed. Cleaner UX with no extra client-side round-trips. Rejected because it requires significant infrastructure changes (stateful connections, a pub/sub layer) that are out of scope for the current iteration.
-
 ## Related Components
 
 | Component | File | Role |
