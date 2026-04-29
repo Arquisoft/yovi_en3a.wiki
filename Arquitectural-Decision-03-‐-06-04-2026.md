@@ -4,7 +4,6 @@
 
 During a game, the player clicks a cell on the board. The frontend needs to send the move to the backend (game-manager), wait for the bot response, and update the board. Without any optimization, the cell would only be painted after the full round-trip to the server, making the game feel slow and unresponsive.
 
---
 
 ## Decision
 
@@ -16,7 +15,6 @@ We use an **Optimistic UI** pattern combined with React's `flushSync` to immedia
 - Roll back the UI if the server rejects the move
 - Parse and paint the bot's response move from the updated layout
 
----
 
 ## Communication Flow
 
@@ -32,7 +30,6 @@ We use an **Optimistic UI** pattern combined with React's `flushSync` to immedia
            │
            └──► Server accepts → parse bot move from updated layout → paint bot cell
 
----
 
 ## Alternatives Considered
 
@@ -40,7 +37,6 @@ We use an **Optimistic UI** pattern combined with React's `flushSync` to immedia
 |---|---|
 | Wait for server confirmation before painting | Noticeable UI lag on every move, degrades the game experience |
 
----
 
 ## Consequences
 
